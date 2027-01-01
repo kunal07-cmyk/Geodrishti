@@ -27,7 +27,7 @@ import "./App.css";
    Final Prototype Frontend
    ========================================================= */
 
-const API = "http://localhost:5000";
+const API = import.meta.env.VITE_API_URL || "";
 
 /* =========================================================
    LEAFLET ICON FIX
@@ -267,11 +267,20 @@ function App() {
 
       setError("");
 
+      const locationId =
+        selectedSensor?.location_id || locations[0]?.id;
+
+      if (!locationId) {
+        throw new Error("No monitoring location is available for prediction.");
+      }
+
       const response = await axios.post(
-        `${API}/api/predict-risk`
+        `${API}/api/predict-risk`,
+        { location_id: locationId }
       );
 
       const result =
+        response.data?.risk_analysis ||
         response.data?.risk ||
         response.data?.prediction ||
         response.data;
