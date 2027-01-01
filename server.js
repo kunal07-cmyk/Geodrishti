@@ -298,7 +298,7 @@ app.post("/api/predict-risk", async (req, res) => {
 
         const response = await axios.post(
 
-            "http://127.0.0.1:8000/predict",
+            `${process.env.ML_API_URL || "http://127.0.0.1:8000"}/predict`,
 
             riskInput
 
