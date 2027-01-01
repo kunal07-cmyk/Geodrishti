@@ -1,9 +1,9 @@
-const express = require("express");
-const cors = require("cors");
-const axios = require("axios");
-require("dotenv").config();
+import express from "express";
+import cors from "cors";
+import axios from "axios";
+import "dotenv/config";
 
-const db = require("./db");
+import db from "./db.js";
 
 const app = express();
 
