@@ -91,11 +91,21 @@ npm run preview
 
 The production frontend files are generated in `dist/`.
 
-## Deployment notes
+## Deployment
 
-This is a multi-service application. A static frontend host alone cannot run the Express API, FastAPI service, or MySQL database. Deploy and configure all required services separately, then set `VITE_API_URL` to the public Node.js API URL at frontend build time and set `ML_API_URL` on the backend to the public Python service URL.
+The repository includes a Render Blueprint in `render.yaml` for the React static site, Node.js API, and FastAPI risk service. It also includes a MySQL-compatible schema and clearly labelled simulated seed readings at `database/schema.sql`.
 
-A MySQL schema/seed dump and deployment manifests are not currently included in this repository. The app should not be described as fully deployed until the API, ML service, database, and frontend have all been configured and verified.
+1. Create a free MySQL-compatible TiDB Cloud Starter instance and keep its spending limit at zero.
+2. Import `database/schema.sql` into that database.
+3. In Render, choose **New → Blueprint**, connect this repository, and deploy the services from `render.yaml`.
+4. When prompted, set the Node API environment variables `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` from the TiDB connection details. Keep `DB_PORT=4000` and `DB_SSL=true`.
+5. Wait for the Python service, API, and frontend to finish deploying. Check the API health endpoint and the Python `/health` endpoint.
+
+Never put database credentials in GitHub or in frontend environment variables. The frontend's `VITE_API_URL` is public and is set at build time by the Blueprint.
+
+Free Render web services can sleep after 15 minutes without traffic and may take about a minute to wake. TiDB Starter has free usage quotas; services may be restricted if those quotas are exceeded. This setup is for an academic prototype, not a production emergency-warning service.
+
+A live deployment is only confirmed after all three services and the database connection have been tested.
 
 ## Prototype limitations
 
