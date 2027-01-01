@@ -36,7 +36,7 @@ The current source files are kept at the repository root:
 
 ## Prerequisites
 
-- Node.js 20 or later and npm.
+- Node.js 20.19+ or 22.12+ and npm (required by the current Vite version).
 - Python 3.10 or later.
 - MySQL server with the project database schema and data configured.
 
